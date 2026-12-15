@@ -148,7 +148,7 @@ smallp    = EPSILON( r )
 DO j = 1,surft_pts
   i = surft_index(j)
   IF ( can_cpy(i)  >  0.0 .AND. r(i) > smallp ) THEN
-    aexp = area(i) * can_cpy(i) / (r(i) * timestep)
+    aexp = area(i) * can_cpy(i) / (r(i) * 3600.0)
     ! Only calculate if AEXP is small enough to avoid underflow
     IF (aexp < -LOG(smallestp)) THEN
       aexp = EXP(-aexp)
